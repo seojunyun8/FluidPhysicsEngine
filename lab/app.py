@@ -18,12 +18,6 @@ class Lab:
         self.screen = pygame.display.set_mode(SIZE, pygame.RESIZABLE)
         pygame.display.set_caption(f"{TITLE} - Press 1 or click to start")
         self.canvas = pygame.Surface(SIZE).convert()
-        pygame.font.init()
-        font = pygame.font.Font(None, 23)
-        self.controls = font.render(
-            "Click: drop a ball   |   Drag: stir   |   Right mouse: add water   |   1: restart",
-            True, (175, 180, 188),
-        )
         self.world = create_tank()
         self.running = True
         self.started = False
@@ -114,7 +108,6 @@ class Lab:
 
     def draw(self) -> None:
         draw_tank(self.canvas, self.world)
-        self.canvas.blit(self.controls, (TANK.left, TANK.bottom + 15))
         frame = fit_canvas(self.screen.get_size())
         if self.screen.get_size() == SIZE:
             self.screen.blit(self.canvas, (0, 0))
